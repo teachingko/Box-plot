@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>상자그림 생성기</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 상자그림 생성기</h1>
+            <p>Excel 파일이나 CSV 파일을 업로드하여 상자그림을 만들어보세요!</p>
+        </div>
+
+        <div class="main-content">
+            <div class="upload-section">
+                <div class="upload-area">
+                    <div class="upload-icon">📁</div>
+                    <h3>파일 업로드</h3>
+                    <p>Excel(.xlsx) 또는 CSV(.csv) 파일을 선택하세요</p>
+                    
+                    <input type="file" id="fileInput" class="file-input" accept=".xlsx,.csv">
+                    <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                        파일 선택
+                    </button>
+                    
+                    <button class="sample-data-btn" onclick="loadSampleData()">
+                        샘플 데이터 사용
+                    </button>
+                </div>
+
+                <div class="error-message" id="errorMessage"></div>
+                <div class="success-message" id="successMessage"></div>
+                
+                <div class="file-info" id="fileInfo">
+                    <h4>파일 정보</h4>
+                    <p id="fileName"></p>
+                    <p id="rowCount"></p>
+                </div>
+
+                <div class="column-selector" id="columnSelector" style="display: none;">
+                    <h4>데이터 열 선택</h4>
+                    <select id="columnSelect">
+                        <option value="">열을 선택하세요</option>
+                    </select>
+                    
+                    <button class="generate-btn" id="generateBtn" onclick="generateBoxplot()" disabled>
+                        상자그림 생성
+                    </button>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <div class="chart-container" id="chartContainer">
+                    <div class="chart-placeholder">
+                        <p>📈</p>
+                        <p>파일을 업로드하고 데이터를 선택하면<br>상자그림이 여기에 표시됩니다</p>
+                    </div>
+                </div>
+
+                <div class="statistics-panel" id="statisticsPanel">
+                    <h3>📊 통계 정보</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-label">최솟값</div>
+                            <div class="stat-value" id="minValue">-</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">1사분위수(Q1)</div>
+                            <div class="stat-value" id="q1Value">-</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">중앙값(Q2)</div>
+                            <div class="stat-value" id="medianValue">-</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">3사분위수(Q3)</div>
+                            <div class="stat-value" id="q3Value">-</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">최댓값</div>
+                            <div class="stat-value" id="maxValue">-</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">데이터 개수</div>
+                            <div class="stat-value" id="countValue">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
